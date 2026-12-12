@@ -24,7 +24,20 @@ It handles ISO dates, `YY.MM.DD` release style and `DD.MM.YYYY`, skips names alr
 
 **If renaming isn't something you want to do, use `/scenes`.** It matches on filename alone and has none of this constraint, which is why it's the drop-in replacement for the old Scenes bundle.
 
+## Artwork
+
+Each scene's poster is served as the episode still. It is announced as an
+`Image` entry of type `snapshot`, which is the type Plex lists and selects
+under **Edit → Poster** for a type-4 item — a `coverPoster` entry on an
+episode is not offered there at all. Same picture, correct announcement.
+
+`/tv` also answers `/library/metadata/<key>/images` for shows, seasons and
+episodes. Plex asks for that route whether or not the manifest mentions it,
+and retries a 404 hard.
+
 ---
 
-See also: [Configuration](https://github.com/o51r15/ThePornDB-Provider/wiki/Configuration) ·
-[Troubleshooting](https://github.com/o51r15/ThePornDB-Provider/wiki/Troubleshooting)
+See also: [Configuration](Configuration) ·
+[Endpoints](Endpoints) ·
+[Repairing Unmatched Items](Repairing-Unmatched-Items) ·
+[Troubleshooting](Troubleshooting)

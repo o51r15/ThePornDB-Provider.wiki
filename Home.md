@@ -14,6 +14,9 @@ and the Plex-side setup. These pages hold the long-form reference.
 - **[TV Provider and Renaming](TV-Provider-and-Renaming)** — why `/tv` needs
   renamed files, what Plex's scanner does to each filename form, and how to use
   the bulk renamer.
+- **[Repairing Unmatched Items](Repairing-Unmatched-Items)** — the bulk
+  re-match tool, for libraries left full of placeholders by a version before
+  2.0.0.
 - **[Plex Provider API Notes](Plex-Provider-API-Notes)** — undocumented
   behaviour of Plex's provider API, each entry recorded from a failure it
   caused.
@@ -30,3 +33,10 @@ and the Plex-side setup. These pages hold the long-form reference.
 
 `/scenes` is the drop-in replacement for the old Scenes bundle. If you are
 migrating and want what you had, that is the one.
+
+## Upgrading from a version before 2.0.0
+
+An upstream outage used to be answered with an empty container, and Plex
+records that permanently as "this file matches nothing". If your library has
+unmatched placeholders, upgrading stops new ones but clears none — run the
+[repair tool](Repairing-Unmatched-Items).

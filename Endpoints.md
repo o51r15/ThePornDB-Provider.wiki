@@ -1,7 +1,7 @@
 # Endpoints
 
-The service listens on **8080**. Each provider path — `/scenes`, `/movies`,
-`/jav`, `/tv` — exposes the same shape under its own prefix. The operator
+The service listens on **8080**. Each provider path (`/scenes`, `/movies`,
+`/jav`, `/tv`) exposes the same shape under its own prefix. The operator
 endpoints sit at the root.
 
 The sample output below is real, captured from a running instance.
@@ -10,8 +10,8 @@ The sample output below is real, captured from a running instance.
 
 ### `GET /health`
 
-Liveness, plus a live picture of the cache. No credentials in the output —
-only whether the key is *set* — so it is safe to paste into an issue.
+Liveness, plus a live picture of the cache. No credentials in the output,
+only whether the key is *set*, so it is safe to paste into an issue.
 
 ```json
 {
@@ -52,7 +52,7 @@ The numbers worth watching:
   self-tests costing two upstream calls, and eight lookups of a missing record
   costing one.
 - **`upstreamUnavailable`** should stay at zero in normal use. If it climbs
-  while ThePornDB is up, something is making a request it rejects — check the
+  while ThePornDB is up, something is making a request it rejects. Check the
   logs for the status and URL.
 - **`negativeHits`** rising during a scan is the cache doing its job: Plex
   retries a failed lookup hard, and each remembered miss is an upstream call
@@ -148,7 +148,7 @@ what the agent list then offers.
 
 Only `match` and `metadata` features exist in the Plex provider API. There is
 no scanner hook, which is the whole reason `/tv` needs renamed files and
-`/scenes` does not — see
+`/scenes` does not. See
 [TV Provider and Renaming](TV-Provider-and-Renaming).
 
 `Types` is `1` (movie) for `/scenes`, `/movies` and `/jav`, and `2`, `3`, `4`
@@ -156,7 +156,7 @@ no scanner hook, which is the whole reason `/tv` needs renamed files and
 
 ### `POST /{provider}/library/metadata/matches`
 
-Plex posts hints — a title, a filename, sometimes a year or a hash. The
+Plex posts hints: a title, a filename, sometimes a year or a hash. The
 provider pulls its own GUID out first if one is present, and otherwise builds
 a query from the filename and throws it at ThePornDB's `parse` endpoint.
 
@@ -185,7 +185,7 @@ wrong made every page after the first come back empty while `totalSize`
 reported the truncated count.
 
 GUIDs are read from `guid`, `guids` and `Guid`, including lists of strings and
-lists of `{"id": …}` — Plex does not use one shape consistently, and a GUID is
+lists of `{"id": …}`. Plex does not use one shape consistently, and a GUID is
 exact where a filename search is not.
 
 ### `GET /{provider}/library/metadata/{ratingKey}`
@@ -211,8 +211,8 @@ takes as final.
 
 ## Paging
 
-Plex sends paging as **query parameters** — `X-Plex-Container-Start` and
-`X-Plex-Container-Size` — at least as often as it sends the headers of the
+Plex sends paging as **query parameters** (`X-Plex-Container-Start` and
+`X-Plex-Container-Size`) at least as often as it sends the headers of the
 same name. Both are read, query parameters first.
 
 ```
@@ -223,7 +223,7 @@ GET /tv/library/metadata/season-92-2019/children?X-Plex-Container-Start=3&X-Plex
 A provider that reads only the headers returns the same slice every time, and
 Plex walks offsets 0 → 580 receiving identical bodies.
 
-`Size=0` is a cheap probe for `totalSize` and must return no items — clamping
+`Size=0` is a cheap probe for `totalSize` and must return no items. Clamping
 it to 1 returns a full item that was not asked for.
 
 ## Status codes
@@ -236,8 +236,8 @@ it to 1 returns a full item that was not asked for.
 | `503` | ThePornDB did not answer, or rejected our request |
 
 That last row is the important one. An empty `200` is permanent as far as Plex
-is concerned, so it is reserved for answers, never for failures —
-see [Plex Provider API Notes](Plex-Provider-API-Notes).
+is concerned, so it is reserved for answers, never for failures.
+See [Plex Provider API Notes](Plex-Provider-API-Notes).
 
 ```json
 {"error": "upstream unavailable", "detail": "ThePornDB did not answer; try again"}

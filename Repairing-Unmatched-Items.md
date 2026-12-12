@@ -1,7 +1,7 @@
 # Repairing Unmatched Items
 
 Before 2.0.0, an upstream failure was answered with an empty container. Plex
-took that as authoritative — this file matches nothing — and wrote a
+took that as authoritative (this file matches nothing) and wrote a
 `local://` stub. Those stubs are permanent: a refresh re-fetches metadata for
 items already matched and never re-runs matching.
 
@@ -10,7 +10,7 @@ there. On a scene library that can be thousands of files.
 
 `tools/rematch_unmatched.py` is the repair pass. It finds every item still on
 a `local://` id in the libraries using your agent, asks Plex to match it again
-— which asks the provider, now answering properly — and applies the result
+(which asks the provider, now answering properly), and applies the result
 when it is unambiguous.
 
 ## Running it
@@ -59,7 +59,7 @@ left alone, settle these with Fix Match (3):
   Third One                                 no candidates
 ```
 
-That caution is deliberate. A stub is visible and recoverable — you can see
+That caution is deliberate. A stub is visible and recoverable: you can see
 at a glance that an item never matched. A file bound to the *wrong* scene
 looks finished, and nobody ever looks at it again. When in doubt the tool
 leaves the obvious problem in place rather than creating a hidden one.
@@ -75,7 +75,7 @@ same-site, same-day scenes that legitimately score alike.
 | `--plex` | `http://127.0.0.1:32400` | Plex base URL |
 | `--token` | `$PLEX_TOKEN` | Plex token; never printed |
 | `--agent` | `tv.plex.agents.custom.theporndb` | Agent prefix identifying your libraries |
-| `--library` | — | Library name; repeatable |
+| `--library` | | Library name; repeatable |
 | `--apply` | off | Actually re-match. Without it, nothing changes |
 | `--min-score` | `85` | Lowest score worth applying |
 | `--margin` | `5` | How far the best must beat the runner-up |
@@ -89,7 +89,7 @@ in Plex before letting it run through a few thousand.
 
 - **Files Plex's scanner never indexed.** If an item is in `[Unknown Season]`
   on the `/tv` provider, there is no season or episode for anything to bind
-  to. That is a scanner problem — see
+  to. That is a scanner problem. See
   [TV Provider and Renaming](TV-Provider-and-Renaming).
 - **Items ThePornDB genuinely does not have.** If the match comes back empty,
   it comes back empty.
@@ -100,7 +100,7 @@ in Plex before letting it run through a few thousand.
 ## Afterwards
 
 Check a few items in Plex before running it over a large library. If something
-bound wrongly, Fix Match corrects it — and because a Fix Match sends the
+bound wrongly, Fix Match corrects it, and because a Fix Match sends the
 item's GUID, the correction is exact rather than another search.
 
 ---

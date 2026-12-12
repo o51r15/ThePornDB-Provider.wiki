@@ -9,7 +9,7 @@ preferences pane, so the bundle's `DefaultPrefs.json` moved to `.env`.
 
 | Variable | Bundle preference | Default | What it does |
 |---|---|---|---|
-| `TPDB_API_KEY` | `personal_api_key` | — | **Required.** Token from your theporndb.net account settings |
+| `TPDB_API_KEY` | `personal_api_key` | | **Required.** Token from your theporndb.net account settings |
 
 Never logged, never echoed in a response, never written to disk by the
 service. `/health` reports only whether it is *set*.
@@ -48,31 +48,31 @@ so change these only on a library you are willing to re-match.
 | `TPDB_MATCH_BY_FILENAME` | `match_by_filepath_enable` | `true` | Use the filename rather than Plex's cleaned title |
 | `TPDB_STRIP_PATH` | `filepath_strip_path_enable` | `true` | Search the basename, not the full path |
 | `TPDB_CLEANUP_ENABLE` | `filepath_cleanup_enable` | `false` | Apply the cleanup regexes below |
-| `TPDB_CLEANUP_REGEX` | `filepath_cleanup` | — | Comma-separated regexes stripped before searching |
-| `TPDB_CLEANUP_REPLACE` | `filepath_replace` | — | Replacement for the above |
+| `TPDB_CLEANUP_REGEX` | `filepath_cleanup` | | Comma-separated regexes stripped before searching |
+| `TPDB_CLEANUP_REPLACE` | `filepath_replace` | | Replacement for the above |
 | `TPDB_SCORE_METHOD` | `score_method` | `default` | `default` (upstream relevance) or `custom` (Levenshtein) |
 | `TPDB_CUSTOM_SCORE` | `custom_score` | `{site} {date} {title}` | Levenshtein target when `custom` |
-| `TPDB_MAX_RESULTS` | — | `20` | Automatic-match candidate cap |
-| `TPDB_MAX_PAGE_SIZE` | — | `500` | Ceiling on a client-requested page size |
-| `TPDB_MATCH_RETRY_DEPTH` | — | `3` | Retries with trailing words dropped, on a miss |
-| `TPDB_MIN_QUERY_LENGTH` | — | `2` | Shortest query worth sending upstream |
-| `TPDB_OSHASH_ENABLE` | `oshash_matching_enable` | `false` | Leave off — see below |
+| `TPDB_MAX_RESULTS` | | `20` | Automatic-match candidate cap |
+| `TPDB_MAX_PAGE_SIZE` | | `500` | Ceiling on a client-requested page size |
+| `TPDB_MATCH_RETRY_DEPTH` | | `3` | Retries with trailing words dropped, on a miss |
+| `TPDB_MIN_QUERY_LENGTH` | | `2` | Shortest query worth sending upstream |
+| `TPDB_OSHASH_ENABLE` | `oshash_matching_enable` | `false` | Leave off. See below |
 
 **The retry depth** exists because ThePornDB's `parse` endpoint ignores the
 release tokens it recognises and treats the rest as title text, so one
-unrecognised word is the difference between three results and none —
+unrecognised word is the difference between three results and none:
 *Submissived Constance 1080p* matched where *Submissived Constance 720hd* did
 not. On a miss the query is retried with trailing words dropped, never below
 two words.
 
 It runs on a **miss**, never on an outage. That distinction is the whole point:
 before 2.0.0 an unanswered call looked like a miss, so this loop fired three
-more queries at a service that was already failing — twelve upstream requests
+more queries at a service that was already failing: twelve upstream requests
 for one file, measured, and still a confident "no match" at the end.
 
 **The minimum query length** was measured, not guessed. ThePornDB does a loose
 substring search, so a one-character query comes back with a full page of real
-matches — `a` returns *A Kink a Day…*, `x` returns *X Size* — and Plex takes
+matches (`a` returns *A Kink a Day…*, `x` returns *X Size*), and Plex takes
 the top row on an automatic match. A filename that cleans down that far would
 bind to whatever sorted first. Two is the threshold because `1`, `69` and
 `xqz` already return nothing on their own: the only thing it blocks is the
@@ -102,12 +102,12 @@ that your file is unmatchable.
 |---|---|---|---|
 | `TPDB_CUSTOM_TITLE_ENABLE` | `custom_title_enable` | `false` | Rewrite item titles |
 | `TPDB_CUSTOM_TITLE` | `custom_title` | `{actors} - {title} [{studio}/{series}]` | |
-| `TPDB_CONTENT_RATING` | — | `XXX` | |
+| `TPDB_CONTENT_RATING` | | `XXX` | |
 | `TPDB_COLLECTIONS_FROM_SITE` | `collections_from_site` | `true` | |
 | `TPDB_COLLECTIONS_FROM_PARENTS` | `collections_from_parents` | `true` | |
 | `TPDB_COLLECTIONS_FROM_NETWORKS` | `collections_from_networks` | `true` | |
 | `TPDB_COLLECTIONS_FROM_TAGS` | `create_all_tag_collection_tags` | `false` | |
-| `TPDB_COLLECTION_SITE_PREFIX` | `collection_site_prefix` | — | Also `_PARENT_` and `_NETWORK_` |
+| `TPDB_COLLECTION_SITE_PREFIX` | `collection_site_prefix` | | Also `_PARENT_` and `_NETWORK_` |
 | `TPDB_SAVE_TO_COLLECTION` | `save_to_collection` | `false` | Marks scenes collected on ThePornDB |
 
 A bad format string in `TPDB_CUSTOM_TITLE` falls back to the plain title and
@@ -138,7 +138,7 @@ A scene library's traffic is two populations pulling in opposite directions:
 | `parse` queries and scene records | one key per **file**, thousands | none across files |
 | `/sites/{id}` records | a few dozen | **every scene in that site** |
 
-The site records are the only entries with real cross-file value — they are
+The site records are the only entries with real cross-file value. They are
 what the site, parent and network collections are built from. In a single
 pool, a library scan's one-shot keys evict them continuously, and adding
 negative caching makes it worse, because every unmatchable filename becomes
@@ -158,7 +158,7 @@ negative entry each retry is a fresh upstream call for a record already known
 to be missing. Measured: eight lookups of a missing record cost **one**
 upstream call.
 
-Transport failures and 5xx are deliberately **not** cached as negative — a
+Transport failures and 5xx are deliberately **not** cached as negative. A
 blip must not make a scene look absent for the next five minutes.
 
 ## Site walking (the `/tv` provider)
@@ -180,9 +180,9 @@ Plex as an empty one.
 
 | Variable | Bundle preference | Default | What it does |
 |---|---|---|---|
-| `TPDB_API_BASE` | — | `https://api.theporndb.net` | Upstream base URL |
-| `TPDB_TIMEOUT` | — | `30` | Per-request timeout, seconds |
-| `TPDB_RETRIES` | — | `3` | Attempts on transport failure or 5xx |
+| `TPDB_API_BASE` | | `https://api.theporndb.net` | Upstream base URL |
+| `TPDB_TIMEOUT` | | `30` | Per-request timeout, seconds |
+| `TPDB_RETRIES` | | `3` | Attempts on transport failure or 5xx |
 | `TPDB_LOG_LEVEL` | `logging_level` | `INFO` | `DEBUG` logs every hint Plex sends |
 
 `DEBUG` is what you want for a matching problem and far too noisy for anything

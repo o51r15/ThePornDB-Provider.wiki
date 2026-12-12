@@ -26,7 +26,7 @@ the registration outright. The suffix is restricted to `[a-zA-Z0-9.]`, rating
 keys to `[a-zA-Z0-9_-]`, and GUIDs follow `{scheme}://{metadataType}/{ratingKey}`.
 
 `Types` are numeric: `1` movie, `2` show, `3` season, `4` episode. Declare
-every type you serve — a provider that declares only `2` will never be asked
+every type you serve: a provider that declares only `2` will never be asked
 for a season.
 
 ## An empty 200 is authoritative, and permanent
@@ -54,7 +54,7 @@ forever.
 
 **The subtle half:** on a provider where "nothing found" is rare, you can
 treat an empty result as suspicious. On one where filenames routinely fail to
-parse, you cannot — 503ing those would make Plex retry them forever instead.
+parse, you cannot. 503ing those would make Plex retry them forever instead.
 So the line has to be strictly *did the upstream answer*, and a `400` or `422`
 is **not** an answer. It is a problem with your own request, and this provider
 learned that the hard way: a bad `hash` parameter returned `422` for 4,222 of
@@ -64,8 +64,8 @@ learned that the hard way: a bad `hash` parameter returned `422` for 4,222 of
 
 Worth stating on its own, because it shapes every recovery procedure:
 
-- **Refresh metadata** — re-fetches documents for items already matched.
-- **Match / Fix match** — re-runs the match step.
+- **Refresh metadata**: re-fetches documents for items already matched.
+- **Match / Fix match**: re-runs the match step.
 - Changing the library's agent does not re-match anything by itself.
 
 So a configuration fix that changes *which* record a file maps to needs a
@@ -86,7 +86,7 @@ returns the whole list every time, and Plex walks offsets 0 → 580 receiving
 identical bodies.
 
 Clamp `size`, and note that `Size=0` is a legitimate cheap probe for
-`totalSize` — clamping it to 1 returns an item nobody asked for.
+`totalSize`. Clamping it to 1 returns an item nobody asked for.
 
 Truncate to your automatic-match cap **before** slicing the page, and report
 the true size of what is on offer. Doing it the other way round makes every
@@ -108,7 +108,7 @@ failed to parse JSON response: 'object expected' at 1:NN
 ```
 
 `NN` is the byte offset of the offending `[`. Flask sorts JSON keys
-alphabetically, which is what makes that number usable — count to that column
+alphabetically, which is what makes that number usable: count to that column
 and you find which key is wrong. This bit twice here: once on `Children`
 (column 44) and again on `Extras` (column 100).
 
@@ -134,8 +134,8 @@ then silently reverts the library to its built-in agent. That is exactly what
 happened to one library here.
 
 So read every plausible key and take the first non-empty one. This provider
-keeps explicit tuples — `TITLE_KEYS`, `FILE_KEYS`, `YEAR_KEYS`, `HASH_KEYS`,
-`GUID_KEYS` — rather than reaching for one name and hoping.
+keeps explicit tuples (`TITLE_KEYS`, `FILE_KEYS`, `YEAR_KEYS`, `HASH_KEYS`,
+`GUID_KEYS`) rather than reaching for one name and hoping.
 
 Log the raw hint at `DEBUG`. When an item matches wrong, the hint is the only
 evidence of what Plex actually asked for.
@@ -155,7 +155,7 @@ binds nothing.
 
 Plex asks for `/library/metadata/<key>/images` for movies, shows, seasons and
 episodes. It is not in the feature list and not in any documentation found,
-but the requests are real, and a 404 is retried hard — eight times per item in
+but the requests are real, and a 404 is retried hard: eight times per item in
 the logs that prompted this note.
 
 Implement it. Likewise `/extras`, `/children` and `/grandchildren` on a movie
@@ -175,7 +175,7 @@ scanner like the old Python plug-ins did."*
 Whatever season and episode the scanner assigns is what a provider has to bind
 against. Its TV scanner also falls back to season 1 when it cannot parse one.
 This is the entire reason the `/tv` provider needs renamed files and `/scenes`
-does not — see [TV Provider and Renaming](TV-Provider-and-Renaming).
+does not. See [TV Provider and Renaming](TV-Provider-and-Renaming).
 
 ## Rating keys are yours, but constrain them
 
